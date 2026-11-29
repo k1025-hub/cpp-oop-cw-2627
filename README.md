@@ -1,6 +1,7 @@
 # AIM 2627 C++ OOP Coursework 02
 
-仓库拣货机器人任务分配系统。全部任务规格见 [Problem.pdf](Problem.pdf)，本 README 只负责本地启动。
+仓库拣货机器人任务分配系统。全部任务规格见 [Problem.pdf](Problem.pdf)。完整运行与排错步骤见
+[docs/README.md](docs/README.md)，设计及调试证据见 [docs/DESIGN.md](docs/DESIGN.md)；本页保留启动入口与 AI 使用记录。
 
 ```bash
 cmake -S . -B build
@@ -46,6 +47,18 @@ git rev-parse HEAD
 git show --stat HEAD -- .agent-sessions/
 ```
 
-## AI 使用与开发过程（你来写）
+## AI 使用与开发过程
 
-声明是否使用 AI；如使用，说明工具、帮助范围、哪些建议未采用、如何验证结果，并说明 `.agent-sessions/bundles/` 中的归档位置。未使用则明确声明并提供可核对的开发记录；记录不完整时如实说明原因。
+本作业使用了 Codex 辅助阅读题面、检查模板接口、实现初始版本并进行代码审阅。实现取舍由作者确认：保留了 Q4
+“遇到第一个空闲但库存不足的站点立即拒绝”的原有控制流，未采用会继续扫描后续站点的改写方案。验证依据为
+`public_tests`、`debug_task`、结构检查，以及 `docs/DESIGN.md` 中记录的状态转换和边界场景。ROS 2 的
+Ubuntu 24.04 / Jazzy 实际构建与运行尚待验证，未将本地核心测试当作 ROS 实测结果。
+
+本工作区最初未配置 Agent Session Commit，但相关 Codex 原始会话仍保存在本机。现已在关联个人学生仓库的
+当前工作区配置 Agent Session Commit v0.1.5，选择 Codex，来源为 `/Users/sa/.codex/sessions`。工具按会话
+首条元数据中的工作目录匹配本项目，并在提交时将尚未归档的已有记录完整打包至 `.agent-sessions/bundles/`；
+之后新增的对话在后续提交中增量归档。具体覆盖文件、字节范围和校验值以各归档包内的 `manifest.json` 为准。
+
+本机配置和虚拟环境不会自动迁移到台式机。换机器或移动项目目录后，应在新位置重新安装钩子并核对实际会话来源，
+同时保留已经提交的归档包。可用上文的 `git show` 命令及
+`git ls-tree -r --name-only HEAD -- .agent-sessions/bundles/` 核对归档确实进入提交。
