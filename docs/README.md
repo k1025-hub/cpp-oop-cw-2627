@@ -74,10 +74,23 @@ main build procedure were also run successfully. The included
 [Q4 verification example](q4_verification.cpp) printed `Q4 BOUNDARY 6/6` in
 both a normal build and an address/undefined-behaviour sanitized build.
 
-ROS 2 is not installed on this Mac. The ROS commands and output table below
-are the required desktop verification procedure and expected results; an
-Ubuntu 24.04 / ROS 2 Jazzy runtime check is still pending. Local core tests do
-not verify ROS message delivery, result publication, or automatic shutdown.
+### ROS 2 runtime verification (2026-11-29)
+
+Verified on Ubuntu 24.04 (noble) with ROS 2 Jazzy and `colcon`. After sourcing `/opt/ros/jazzy/setup.bash`, building `ros2_ws` with `colcon build --symlink-install`, and sourcing `install/setup.bash`, `ros2 launch warehouse_dispatch warehouse_demo.launch.py` completed successfully.
+
+The dispatcher printed:
+
+```text
+ACCEPT O1 S1
+ACCEPT O2 S2
+REJECT O3
+COMPLETE O1
+REJECT O4
+WAITED 1
+
+```
+
+Both `warehouse_dispatcher` and `warehouse_simulator` exited cleanly. After launch returned, `ros2 node list` produced no output, confirming that no ROS nodes remained.
 
 ## Q4 debug program
 
@@ -153,8 +166,8 @@ following events at 300 ms timer intervals. The required results are:
 The expected acceptance outcome is that both nodes exit after `WAIT 1` and
 `ros2 launch` returns to the shell. The dispatcher requests shutdown when it
 handles `WAIT`; the simulator requests shutdown on the timer tick after its
-last publication. Message delivery and exit behaviour still require the
-Ubuntu runtime check.
+last publication. 
+The Ubuntu runtime check has been completed. The verified environment, six observed results, clean launch return, and empty `ros2 node list` result are recorded in the “ROS 2 runtime verification (2026-11-29)” section above.
 
 The dispatcher owns the inventory and calls the shared core's public
 interfaces; the simulator only publishes the fixed events. The root build
@@ -169,9 +182,7 @@ ros2 node list
 ```
 
 Neither `/warehouse_simulator` nor `/warehouse_dispatcher` should remain.
-Record the Ubuntu version, ROS distribution, six observed results, launch
-return status, and remaining nodes when this check is actually performed.
-As of the local verification date above, this runtime record is pending.
+
 
 ## Failure notes
 
