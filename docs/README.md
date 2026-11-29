@@ -172,8 +172,7 @@ The Ubuntu runtime check has been completed. The verified environment, six obser
 The dispatcher owns the inventory and calls the shared core's public
 interfaces; the simulator only publishes the fixed events. The root build
 names its core target `aim_oop_core`; the supplied ROS build names its target
-`warehouse_core` and compiles the same five core source files. The ROS node
-does not directly link a target named `aim_oop_core` in the supplied template.
+`warehouse_core` and compiles the same five core source files. The ROS node does not directly link a target named `aim_oop_core` in the supplied template.
 
 After the launch command returns, check:
 
@@ -183,28 +182,24 @@ ros2 node list
 
 Neither `/warehouse_simulator` nor `/warehouse_dispatcher` should remain.
 
+### AI session records and audit availability
+
+AI assistance for this coursework was used on Windows and macOS hosts, whereas ROS 2 verification was performed in an Ubuntu virtual machine. The repository retains the required Agent Session Commit bundle in `.agent-sessions/bundles/`. Raw session files and account-data exports are not committed because they may contain unrelated conversations and sensitive local information.
+
+For supplementary audit, a full ChatGPT data export has been requested from the account used for these sessions. When the export link is received, the original, unmodified records can be made available to the teaching team on request.
+
+During Ubuntu verification, the Windows Codex session directory was mounted read-only through a VirtualBox shared folder. A Custom-agent configuration was tried with `/media/sf_sessions` as an access source. It does not modify raw session data or treat an unverified session as archived; sessions whose recorded project path cannot be verified as this checkout may be skipped.
 
 ## Failure notes
 
 - **ROS or colcon command missing:** in an Ubuntu Bash terminal, run
   `source /opt/ros/jazzy/setup.bash`, then `command -v ros2` and
-  `command -v colcon`. If the setup file or either command is still missing,
-  the prerequisite installation is incomplete; sourcing alone cannot install
-  the missing tools.
+  `command -v colcon`. If the setup file or either command is still missing, the prerequisite installation is incomplete; sourcing alone cannot install the missing tools.
 - **Old code or wrong package selected:** from the repository root, run
   `(cd ros2_ws && colcon build --symlink-install)`, then
   `source ros2_ws/install/setup.bash` and
-  `ros2 pkg prefix warehouse_dispatch`. Check that the prefix points inside
-  this repository's ROS workspace before relaunching. This avoids relying on
-  another checkout's overlay and does not require deleting build outputs.
-- **Launch hangs or an event seems missing:** before another launch, open a
-  second Ubuntu Bash terminal at the repository root, run
+  `ros2 pkg prefix warehouse_dispatch`. Check that the prefix points inside this repository's ROS workspace before relaunching. This avoid relying on another checkout's overlay and does not require deleting build outputs.
+- **Launch hangs or an event seems missing:** before another launch, open a second Ubuntu Bash terminal at the repository root, run
   `source /opt/ros/jazzy/setup.bash`,
   `source ros2_ws/install/setup.bash`, and
-  `ros2 topic echo /warehouse_events std_msgs/msg/String`. Launch from the
-  first terminal and check whether the observer sees `WAIT 1`. In a similarly
-  sourced terminal, use `ros2 node list` to identify remaining nodes. The
-  event stream is short, so start the observer before launch; a late observer
-  cannot establish that earlier events were never sent. Stop the observer
-  with Ctrl+C afterward. A remaining node or missing result is a symptom to
-  investigate, not proof of a single particular cause.
+  `ros2 topic echo /warehouse_events std_msgs/msg/String`. Launch from the first terminal and check whether the observer sees `WAIT 1`. In a similarly sourced terminal, use `ros2 node list` to identify remaining nodes. The event stream is short, so start the observer before launch; a late observe cannot establish that earlier events were never sent. Stop the observer with Ctrl+C afterward. A remaining node or missing result is a symptom to investigate, not proof of a single particular cause.
